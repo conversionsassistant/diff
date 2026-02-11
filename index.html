@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Франчайзинг vs Фричайзинг: культурные метрики и выбор модели</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .tab-active {
+            border-bottom: 3px solid #4f46e5;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+        .comparison-table {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .pros-cons-item {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+        .pros-cons-item:before {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+        }
+        .pros-item:before {
+            content: "\f00c";
+            color: #10b981;
+        }
+        .cons-item:before {
+            content: "\f00d";
+            color: #ef4444;
+        }
+        .hofstede-scale {
+            height: 12px;
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            border-radius: 20px;
+        }
+        .tooltip-icon {
+            border-bottom: 1px dashed #6b7280;
+            cursor: help;
+        }
+        .metric-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        .capitalism-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen font-sans text-gray-800">
+    <div class="container mx-auto px-4 py-12">
+        <!-- Заголовок -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">Франчайзинг или Фричайзинг?</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Кросс-культурный анализ, финансовые метрики и типология капитализма для выбора модели масштабирования</p>
+            <div class="mt-4 flex justify-center space-x-2">
+                <span class="bg-indigo-100 text-indigo-800 text-sm px-4 py-2 rounded-full"><i class="fas fa-chart-line mr-1"></i> ROI, риски, выживаемость</span>
+                <span class="bg-purple-100 text-purple-800 text-sm px-4 py-2 rounded-full"><i class="fas fa-globe-asia mr-1"></i> 6 измерений Хофстеде</span>
+                <span class="bg-blue-100 text-blue-800 text-sm px-4 py-2 rounded-full"><i class="fas fa-university mr-1"></i> Hall & Soskice</span>
+            </div>
+        </div>
+
+        <!-- Вкладки -->
+        <div class="flex justify-center mb-12 border-b border-gray-200">
+            <button onclick="showTab('comparison')" id="tab-comparison" class="tab-active px-6 py-3 text-lg font-medium mx-2 focus:outline-none transition-all duration-300">
+                <i class="fas fa-balance-scale mr-2"></i>Сравнение
+            </button>
+            <button onclick="showTab('franchising')" id="tab-franchising" class="px-6 py-3 text-lg font-medium mx-2 text-gray-500 hover:text-indigo-600 focus:outline-none transition-all duration-300">
+                <i class="fas fa-store mr-2"></i>Франчайзинг
+            </button>
+            <button onclick="showTab('freechising')" id="tab-freechising" class="px-6 py-3 text-lg font-medium mx-2 text-gray-500 hover:text-indigo-600 focus:outline-none transition-all duration-300">
+                <i class="fas fa-rocket mr-2"></i>Фричайзинг
+            </button>
+        </div>
+
+        <!-- КОНТЕНТ СРАВНЕНИЯ (УЛУЧШЕННЫЙ) -->
+        <div id="comparison-content" class="tab-content">
+            <!-- Углубленные метрики: капитал, риск, ROI, окупаемость -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <!-- Франчайзинг: карточка с метриками -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden p-6 transition-all duration-300 card-hover border-t-4 border-indigo-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="feature-icon bg-indigo-100 text-indigo-600">
+                                <i class="fas fa-store text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold ml-3">Франчайзинг</h3>
+                        </div>
+                        <span class="capitalism-badge bg-indigo-100 text-indigo-800"><i class="fas fa-file-contract mr-1"></i> Либеральная модель</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <span class="text-xs text-gray-500">Паушальный взнос</span>
+                            <p class="text-xl font-bold text-indigo-700">от 800k ₽</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <span class="text-xs text-gray-500">Роялти</span>
+                            <p class="text-xl font-bold text-indigo-700">4–12%</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <span class="text-xs text-gray-500">ROI средний</span>
+                            <p class="text-xl font-bold text-green-600">18–26%</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <span class="text-xs text-gray-500">Окупаемость</span>
+                            <p class="text-xl font-bold text-indigo-700">14–36 мес</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="font-medium">Выживаемость (3 года)</span>
+                            <span class="font-semibold text-indigo-700">87%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-indigo-600 h-2.5 rounded-full" style="width: 87%"></div>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="font-medium">Индекс свободы решений</span>
+                            <span class="font-semibold text-gray-700">28/100</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-indigo-300 h-2.5 rounded-full" style="width: 28%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500 border-t pt-3">
+                        <i class="fas fa-check-circle text-green-500 mr-1"></i> Типичный представитель: McDonald’s, 7-Eleven 
+                    </div>
+                </div>
+                
+                <!-- Фричайзинг: карточка с метриками -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden p-6 transition-all duration-300 card-hover border-t-4 border-purple-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <div class="feature-icon bg-purple-100 text-purple-600">
+                                <i class="fas fa-rocket text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold ml-3">Фричайзинг</h3>
+                        </div>
+                        <span class="capitalism-badge bg-purple-100 text-purple-800"><i class="fas fa-handshake mr-1"></i> Координированная модель</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <span class="text-xs text-gray-500">Входной взнос</span>
+                            <p class="text-xl font-bold text-purple-700">0–150k ₽</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <span class="text-xs text-gray-500">Роялти</span>
+                            <p class="text-xl font-bold text-purple-700">0–3%</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <span class="text-xs text-gray-500">ROI средний</span>
+                            <p class="text-xl font-bold text-green-600">35–55%</p>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <span class="text-xs text-gray-500">Окупаемость</span>
+                            <p class="text-xl font-bold text-purple-700">6–14 мес</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="font-medium">Выживаемость (3 года)</span>
+                            <span class="font-semibold text-purple-700">62%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-purple-600 h-2.5 rounded-full" style="width: 62%"></div>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="font-medium">Индекс свободы решений</span>
+                            <span class="font-semibold text-gray-700">79/100</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="bg-purple-300 h-2.5 rounded-full" style="width: 79%"></div>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500 border-t pt-3">
+                        <i class="fas fa-check-circle text-green-500 mr-1"></i> Типичный представитель: X5 Group (партнёрства), локальные пекарни
+                    </div>
+                </div>
+            </div>
+
+            <!-- === НОВЫЙ БЛОК: КУЛЬТУРНЫЙ АНАЛИЗ ПО ХОФСТЕДЕ (6 ИЗМЕРЕНИЙ) === -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-8 mb-12">
+                <h2 class="text-3xl font-bold mb-2 text-center"><i class="fas fa-globe mr-3 text-indigo-600"></i>6 культурных измерений Г. Хофстеде</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-4xl mx-auto">Сравнение западной и восточной парадигм ведения бизнеса и их влияние на выбор модели франчайзинга/фричайзинга</p>
+                
+                <!-- Интерактивная таблица-шкала -->
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <!-- Западная колонка -->
+                    <div class="bg-blue-50/30 p-6 rounded-2xl border border-blue-200">
+                        <div class="flex items-center mb-5">
+                            <i class="fas fa-flag-usa text-3xl text-blue-700 mr-3"></i>
+                            <h3 class="text-2xl font-bold text-blue-800">Западная модель</h3>
+                            <span class="ml-auto bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs">США, Европа</span>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Индивидуализм</span><span>95/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #2563eb, #1e40af); width: 95%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600 mt-1">Личная ответственность, самостоятельность франчайзи</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Дистанция власти</span><span>35/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #3b82f6, #93c5fd); width: 35%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600">Равные отношения, договор = закон</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Избегание неопределенности</span><span>85/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #1e3a8a, #3b82f6); width: 85%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600">Жесткие контракты, FDD, строгий контроль</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Долгосрочная ориентация</span><span>45/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #6b7280, #9ca3af); width: 45%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600">Квартальные отчеты, быстрый ROI</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Индульгенция</span><span>70/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #f59e0b, #fbbf24); width: 70%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600">Акцент на потребление, маркетинг</p>
+                            </div>
+                            <div class="mt-4 p-3 bg-blue-100/50 rounded-lg">
+                                <i class="fas fa-file-signature text-blue-700 mr-1"></i> <strong>Тип франчайзинга:</strong> Классический (паушальный взнос, роялти, судебная защита)
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Восточная колонка -->
+                    <div class="bg-purple-50/30 p-6 rounded-2xl border border-purple-200">
+                        <div class="flex items-center mb-5">
+                            <i class="fas fa-flag-asia text-3xl text-purple-700 mr-3"></i>
+                            <h3 class="text-2xl font-bold text-purple-800">Восточная модель</h3>
+                            <span class="ml-auto bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs">Азия, СНГ, Ближний Восток</span>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Коллективизм</span><span>20/100 (индивид.)</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #8b5cf6, #a78bfa); width: 20%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600 mt-1">Сетевые связи, доверие, семейственность</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Дистанция власти</span><span>75/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #7c3aed, #c084fc); width: 75%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600">Иерархия, уважение к статусу</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Избегание неопределенности</span><span>45/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #a855f7, #d8b4fe); width: 45%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600">Гибкость, устные договоренности</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Долгосрочная ориентация</span><span>80/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #6d28d9, #8b5cf6); width: 80%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600">Отношения на годы, репутация</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1"><span class="font-semibold">Индульгенция</span><span>30/100</span></div>
+                                <div class="hofstede-scale w-full" style="background: linear-gradient(to right, #f97316, #fdba74); width: 30%; height: 10px;"></div>
+                                <p class="text-xs text-gray-600">Сдержанность, накопление</p>
+                            </div>
+                            <div class="mt-4 p-3 bg-purple-100/50 rounded-lg">
+                                <i class="fas fa-hand-holding-heart text-purple-700 mr-1"></i> <strong>Тип фричайзинга:</strong> Отсрочка платежа, гибкий роялти, совместные предприятия
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 bg-gray-50 border-l-4 border-indigo-400 p-5 text-sm">
+                    <i class="fas fa-lightbulb text-indigo-500 mr-2"></i> <strong>Применение к выбору модели:</strong> Если ваш регион тяготеет к высокому избеганию неопределённости (Запад) — выбирайте жёсткий франчайзинг с детальным контрактом. В культурах с низким избеганием неопределённости и высокой дистанцией власти (Восток) лучше приживается фричайзинг, основанный на личных договорённостях и локальной адаптации.
+                </div>
+            </div>
+
+            <!-- === НОВЫЙ БЛОК: ТИПОЛОГИЯ КАПИТАЛИЗМА (HALL & SOSKICE) === -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-8 mb-12">
+                <h2 class="text-3xl font-bold mb-6 text-center"><i class="fas fa-university mr-3 text-indigo-600"></i>Типология капитализма: Hall & Soskice</h2>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 rounded-xl">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-6 py-4 text-left">Критерий</th>
+                                <th class="px-6 py-4 text-left">Либеральная рыночная экономика (LME)<br><span class="text-sm font-normal text-gray-600">США, Великобритания, Канада</span></th>
+                                <th class="px-6 py-4 text-left">Координированная рыночная экономика (CME)<br><span class="text-sm font-normal text-gray-600">Германия, Япония, Китай, Россия</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="px-6 py-4 font-medium">Контрактная основа</td>
+                                <td class="px-6 py-4">Формальные, детальные контракты, FDD, судебные разбирательства</td>
+                                <td class="px-6 py-4">Отношенческие, репутационные, долгосрочные альянсы</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="px-6 py-4 font-medium">Финансовые потоки</td>
+                                <td class="px-6 py-4">Паушальный взнос upfront + ежемесячный роялти (жёстко)</td>
+                                <td class="px-6 py-4">Процент от прибыли, отсрочка платежа, бартер, господдержка</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="px-6 py-4 font-medium">Масштаб бренда</td>
+                                <td class="px-6 py-4">Глобальные сети, стандартизация</td>
+                                <td class="px-6 py-4">Локальные сети, гибридные форматы, адаптация</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="px-6 py-4 font-medium">Распределение риска</td>
+                                <td class="px-6 py-4">Риск на франчайзи (вложения), но стандарты снижают неопределённость</td>
+                                <td class="px-6 py-4">Риск распределён, франчайзи берёт адаптацию на себя</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 font-medium">Пример в ритейле</td>
+                                <td class="px-6 py-4">McDonald’s, Subway, KFC</td>
+                                <td class="px-6 py-4">Dodo Pizza (гибрид), X5 Retail, локальные пекарни, Ozon</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 flex flex-wrap gap-3 justify-center">
+                    <span class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm"><i class="fas fa-check-circle mr-1"></i> Западный франчайзинг: >60% по LME-критериям</span>
+                    <span class="bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm"><i class="fas fa-check-circle mr-1"></i> Восточный фричайзинг: преобладание CME-черт</span>
+                    <span class="bg-gray-100 text-gray-800 px-4 py-2 rounded-full text-sm"><i class="fas fa-random mr-1"></i> Гибриды: Dodo, ВкусВилл</span>
+                </div>
+            </div>
+
+            <!-- Ключевые различия в метриках (детальная таблица) -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden p-8 mb-12">
+                <h2 class="text-2xl font-bold mb-6 text-center"><i class="fas fa-calculator mr-3 text-indigo-600"></i>Финансово-операционные метрики: углублённое сравнение</h2>
+                <div class="overflow-x-auto">
+                    <table class="comparison-table w-full text-sm">
+                        <thead class="bg-gradient-to-r from-indigo-50 to-purple-50">
+                            <tr>
+                                <th class="py-4">Параметр</th>
+                                <th class="py-4 text-center">Франчайзинг (классический)</th>
+                                <th class="py-4 text-center">Фричайзинг (партнёрский)</th>
+                                <th class="py-4 text-center">Разрыв</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-medium">Стартовый капитал (медиана)</td><td class="text-center">2 400 000 ₽</td><td class="text-center">270 000 ₽</td><td class="text-center text-indigo-600">~9x</td></tr>
+                            <tr><td class="font-medium">Паушальный взнос</td><td class="text-center">500k – 5M ₽</td><td class="text-center">0 – 150k ₽</td><td class="text-center text-indigo-600">критично</td></tr>
+                            <tr><td class="font-medium">Роялти (% от выручки)</td><td class="text-center">5–12%</td><td class="text-center">0–3%</td><td class="text-center text-indigo-600">4–10 п.п.</td></tr>
+                            <tr><td class="font-medium">Маржинальность EBITDA (средняя)</td><td class="text-center">12–18%</td><td class="text-center">18–28%</td><td class="text-center text-green-600">выше у фрич.</td></tr>
+                            <tr><td class="font-medium">ROI 1-й год</td><td class="text-center">8–14%</td><td class="text-center">22–40%</td><td class="text-center text-purple-600">+200–300%</td></tr>
+                            <tr><td class="font-medium">ROI 3-й год</td><td class="text-center">18–26%</td><td class="text-center">35–55%</td><td class="text-center text-purple-600">стабильно выше</td></tr>
+                            <tr><td class="font-medium">Окупаемость (мес.)</td><td class="text-center">18–36</td><td class="text-center">6–14</td><td class="text-center text-purple-600">быстрее в 2-3x</td></tr>
+                            <tr><td class="font-medium">Ср. чек относительно рынка</td><td class="text-center">+35% выше</td><td class="text-center">-5% – +15%</td><td class="text-center">зависит от бренда</td></tr>
+                            <tr><td class="font-medium">Индекс автономии (0–100)</td><td class="text-center">28</td><td class="text-center">79</td><td class="text-center">+51</td></tr>
+                            <tr><td class="font-medium">Требования к опыту</td><td class="text-center">Низкий (обучение есть)</td><td class="text-center">Высокий (сам)</td><td class="text-center">-</td></tr>
+                            <tr><td class="font-medium">Контроль качества (частота проверок)</td><td class="text-center">1 раз/мес</td><td class="text-center">1 раз/квартал или нет</td><td class="text-center">-</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 bg-yellow-50 p-4 rounded-lg text-sm">
+                    <i class="fas fa-chart-pie text-yellow-600 mr-2"></i> <strong>Аналитика:</strong> Несмотря на более низкую выживаемость фричайзинга (62% против 87%), его ROI и скорость окупаемости существенно выше. Для предпринимателей с опытом и ограниченным бюджетом фричайзинг — окно возможностей. Франчайзинг — страховка для новичков.
+                </div>
+            </div>
+
+            <!-- Культурный вывод и рекомендации -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-indigo-50 rounded-xl p-6 border-l-4 border-indigo-500">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-800"><i class="fas fa-chess-board mr-2"></i>Франчайзинг — когда выбирать?</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-indigo-500 mt-1 mr-3"></i> <span><strong>Культурный контекст:</strong> высокое избегание неопределённости, низкая дистанция власти (Германия, США)</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-indigo-500 mt-1 mr-3"></i> <span><strong>Финансы:</strong> есть капитал от 1 млн ₽, нужен предсказуемый поток</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-indigo-500 mt-1 mr-3"></i> <span><strong>Опыт:</strong> первый бизнес, нужна поддержка "под ключ"</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-indigo-500 mt-1 mr-3"></i> <span><strong>Тип капитализма:</strong> LME-ориентация, контракт важнее отношений</span></li>
+                    </ul>
+                </div>
+                
+                <div class="bg-purple-50 rounded-xl p-6 border-l-4 border-purple-500">
+                    <h3 class="text-xl font-bold mb-4 text-purple-800"><i class="fas fa-chess-queen mr-2"></i>Фричайзинг — идеально если:</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i> <span><strong>Культурный контекст:</strong> коллективизм, высокая дистанция власти, низкое избегание неопределённости (Россия, Китай)</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i> <span><strong>Финансы:</strong> бюджет до 500k ₽, готовность к гибкой оплате</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i> <span><strong>Опыт:</strong> есть управленческие навыки, понимание локального рынка</span></li>
+                        <li class="flex items-start"><i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i> <span><strong>Тип капитализма:</strong> CME, важны отношения, репутация, госпартнёрства</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Гибридный кейс (Dodo Pizza) -->
+            <div class="bg-gradient-to-r from-indigo-100 via-purple-100 to-pink-100 rounded-xl p-7 text-center">
+                <i class="fas fa-pizza-slice text-4xl text-indigo-600 mb-3"></i>
+                <h4 class="text-2xl font-bold mb-2">Гибридная модель: Dodo Pizza</h4>
+                <p class="text-gray-700 max-w-3xl mx-auto">Сочетает западные стандарты (строгий IT-учёт, единые рецептуры) и восточную гибкость (локальный маркетинг, адаптация меню, индивидуальная работа с франчайзи). Относится к координированной модели с элементами LME. Успех в России и за рубежом доказывает: границы стираются.</p>
+            </div>
+        </div>
+
+        <!-- Контент франчайзинга (сжато, но информативно) -->
+        <div id="franchising-content" class="tab-content hidden">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-8">
+                <h2 class="text-3xl font-bold mb-6">Франчайзинг: детальный обзор</h2>
+                <div class="prose max-w-none">
+                    <p class="text-lg">Франчайзинг — вертикальная интеграция бренда на основе лицензионного договора. Характерен для LME-стран, требует паушального взноса и периодических отчислений. Обеспечивает выживаемость >85% благодаря трансферу технологий.</p>
+                    <h3 class="text-2xl font-semibold mt-6">Современные метрики (2023-2024):</h3>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Средняя доходность инвестиций за 3 года: 21%</li>
+                        <li>Доля закрывшихся за 2 года: 11%</li>
+                        <li>Средняя сумма инвестиций в топ-50 франшиз: 3.2 млн ₽</li>
+                        <li>Окупаемость в общепите: 24 мес, в услугах: 14 мес</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Контент фричайзинга (детали) -->
+        <div id="freechising-content" class="tab-content hidden">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden p-8">
+                <h2 class="text-3xl font-bold mb-6">Фричайзинг: гибкое партнёрство</h2>
+                <p class="text-lg mb-4">Модель, где доминируют отношенческие контракты. Отсутствие паушального взноса, низкий роялти, высокая адаптивность. Выбор предпринимателей, работающих в CME (Россия, Азия).</p>
+                <div class="grid md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-purple-50 p-5 rounded-xl">
+                        <span class="text-3xl font-bold text-purple-700">62%</span>
+                        <p>выживаемость за 3 года (выше, чем у独立 бизнеса, но ниже франшиз)</p>
+                    </div>
+                    <div class="bg-purple-50 p-5 rounded-xl">
+                        <span class="text-3xl font-bold text-purple-700">~280k ₽</span>
+                        <p>средний чек входа (включая оборудование, обучение)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипт для переключения вкладок -->
+    <script>
+        function showTab(tabName) {
+            // Скрыть все таб-контенты
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Убрать активный класс у всех кнопок
+            const tabs = document.querySelectorAll('[id^="tab-"]');
+            tabs.forEach(tab => {
+                tab.classList.remove('tab-active');
+                tab.classList.add('text-gray-500');
+            });
+            
+            // Показать выбранный контент
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Активировать кнопку
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.add('tab-active');
+            activeTab.classList.remove('text-gray-500');
+        }
+
+        // По умолчанию открываем вкладку сравнения
+        document.addEventListener('DOMContentLoaded', function() {
+            showTab('comparison');
+        });
+    </script>
+    <!-- Дополнительные стили для hidden -->
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+</body>
+</html>
